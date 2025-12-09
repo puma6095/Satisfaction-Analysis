@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>112 vs 113 學年度教學滿意度分析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+            background-color: #FDF6F6; /* 淡淡的粉白底 */
+            color: #555;
+        }
+        
+        /* Macaron Color Palette Classes */
+        .bg-macaron-pink { background-color: #FFB7B2; }
+        .bg-macaron-mint { background-color: #B5EAD7; }
+        .bg-macaron-blue { background-color: #C7CEEA; }
+        .bg-macaron-yellow { background-color: #FFF7BC; }
+        .bg-macaron-lavender { background-color: #E2F0CB; }
+
+        .text-macaron-pink { color: #FF9AA2; }
+        .text-macaron-blue { color: #A0C4FF; }
+        
+        /* Card Styling */
+        .macaron-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(199, 206, 234, 0.4);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .macaron-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFB7B2;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB7B2; 
+            border-radius: 10px;
+        }
+
+        /* Animation */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="text-center mb-10 fade-in-up">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-700 mb-2">
+            <span class="inline-block bg-macaron-pink text-white px-4 py-1 rounded-full text-sm align-middle mr-2 mb-1">年度比較</span>
+            教學滿意度分析報告
+        </h1>
+        <p class="text-macaron-blue font-bold text-lg">112學年度 vs 113學年度</p>
+    </header>
+
+    <!-- Top Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-10">
+        <!-- Card 1 -->
+        <div class="macaron-card p-6 flex flex-col items-center justify-center fade-in-up delay-100 border-b-4 border-b-[#FFB7B2]">
+            <div class="text-gray-500 font-medium mb-2">總平均滿意度</div>
+            <div class="flex items-end">
+                <span class="text-4xl font-bold text-gray-700">96.7</span>
+                <span class="text-sm text-green-500 font-bold ml-2 mb-1">▲ 1.0</span>
+            </div>
+            <div class="text-xs text-gray-400 mt-2">從 95.7 顯著提升</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="macaron-card p-6 flex flex-col items-center justify-center fade-in-up delay-200 border-b-4 border-b-[#B5EAD7]">
+            <div class="text-gray-500 font-medium mb-2">最佳進步獎</div>
+            <div class="text-2xl font-bold text-gray-700 text-center">硬體與空間</div>
+            <div class="mt-2 flex gap-2">
+                <span class="bg-macaron-mint px-2 py-1 rounded-lg text-xs text-gray-600 font-bold">休息空間 +2.2</span>
+                <span class="bg-macaron-mint px-2 py-1 rounded-lg text-xs text-gray-600 font-bold">值班室 +1.7</span>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="macaron-card p-6 flex flex-col items-center justify-center fade-in-up delay-300 border-b-4 border-b-[#C7CEEA]">
+            <div class="text-gray-500 font-medium mb-2">最高榮譽指標</div>
+            <div class="text-2xl font-bold text-gray-700">師資熱忱</div>
+            <div class="text-xs text-gray-400 mt-2">主治醫師 & 住院醫師</div>
+            <div class="text-3xl font-bold text-[#A0C4FF] mt-1">97.5</div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto mb-10">
+        
+        <!-- Radar Chart: Overall Shape -->
+        <div class="macaron-card p-6 fade-in-up delay-200">
+            <h3 class="text-xl font-bold text-gray-600 mb-4 text-center">
+                <span class="border-b-4 border-[#C7CEEA]">全方位雷達分析</span>
+            </h3>
+            <div class="relative h-80 w-full">
+                <canvas id="radarChart"></canvas>
+            </div>
+            <p class="text-center text-sm text-gray-400 mt-4">113學年度(粉色)全面包覆112學年度(藍色)，顯示無死角的進步。</p>
+        </div>
+
+        <!-- Bar Chart: Top Improvements -->
+        <div class="macaron-card p-6 fade-in-up delay-200">
+            <h3 class="text-xl font-bold text-gray-600 mb-4 text-center">
+                <span class="border-b-4 border-[#B5EAD7]">進步幅度 Top 5</span>
+            </h3>
+            <div class="relative h-80 w-full">
+                <canvas id="barChart"></canvas>
+            </div>
+            <p class="text-center text-sm text-gray-400 mt-4">行政團隊針對「硬體」與「溝通」的改善成效最為顯著。</p>
+        </div>
+    </div>
+
+    <!-- Analysis Text Cards -->
+    <div class="max-w-6xl mx-auto mb-12">
+        <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center fade-in-up">深度解析與建議</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Analysis 1 -->
+            <div class="macaron-card p-6 fade-in-up border-l-8 border-[#FFB7B2]">
+                <h4 class="text-lg font-bold text-gray-700 mb-2 flex items-center">
+                    <span class="bg-[#FFB7B2] w-8 h-8 rounded-full flex items-center justify-center text-white mr-3">1</span>
+                    硬體短板大幅補強
+                </h4>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    「休息空間」與「值班室」過去是滿意度的相對低谷，但在 113 學年度迎來了跳躍式成長（分別 +2.2 與 +1.7）。這證明了行政資源的投入精準有效。
+                    <br><strong>建議：</strong>持續進行軟裝優化（如寢具舒適度、點心櫃），維持這股上升動能。
+                </p>
+            </div>
+
+            <!-- Analysis 2 -->
+            <div class="macaron-card p-6 fade-in-up border-l-8 border-[#B5EAD7]">
+                <h4 class="text-lg font-bold text-gray-700 mb-2 flex items-center">
+                    <span class="bg-[#B5EAD7] w-8 h-8 rounded-full flex items-center justify-center text-white mr-3">2</span>
+                    人情味是核心資產
+                </h4>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    「師資熱忱」與「人員態度」持續霸榜最高分（97.4 - 97.5）。良好的教學氣氛是貴單位最強的護城河。
+                    <br><strong>建議：</strong>舉辦優良導師表揚與經驗分享會，將這種隱性的文化資產顯性化，傳承給新進醫師。
+                </p>
+            </div>
+
+            <!-- Analysis 3 -->
+            <div class="macaron-card p-6 fade-in-up border-l-8 border-[#C7CEEA]">
+                <h4 class="text-lg font-bold text-gray-700 mb-2 flex items-center">
+                    <span class="bg-[#C7CEEA] w-8 h-8 rounded-full flex items-center justify-center text-white mr-3">3</span>
+                    溝通閉環建立信任
+                </h4>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    「座談會能解決問題」提升了 1.4 分，顯示學員感受到聲音被聽見且被處理。
+                    <br><strong>建議：</strong>堅持「閉環管理」(Close the loop)，每次會議的決議都要定期公告進度，這是信任感的來源。
+                </p>
+            </div>
+
+            <!-- Analysis 4 -->
+            <div class="macaron-card p-6 fade-in-up border-l-8 border-[#FFF7BC]">
+                <h4 class="text-lg font-bold text-gray-700 mb-2 flex items-center">
+                    <span class="bg-[#FFF7BC] w-8 h-8 rounded-full flex items-center justify-center text-gray-600 mr-3">4</span>
+                    教學內容精緻化
+                </h4>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    雖然教學分數很高，但相較於極高的「熱忱」，「教學內容」(96.3) 還有微幅進步空間。
+                    <br><strong>建議：</strong>協助臨床教師將教案結構化，並針對全院演講進行主題意願調查，提升內容的實用性與吸引力。
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center text-gray-400 py-8 text-sm">
+        Generated by AI Assistant • Data Source: 112-113 Academic Year Report
+    </footer>
+
+    <script>
+        // Data Preparation
+        const labels = [
+            "白天臨床負荷", "夜間學習負荷", "醫護人員相處", "教學硬體設備", "值班室", 
+            "休息空間", "工作環境", "知識與技能", "學術討論會", "全院教育訓練", 
+            "科部教學會議", "主治醫師熱忱", "住院醫師熱忱", "教學人力態度", "相關人員態度", 
+            "導師制度滿意", "教師制度滿意", "導師幫助", "考核評估", "座談會解決問題"
+        ];
+
+        const data112 = [96.5, 96.4, 96.8, 95.3, 94.2, 93.5, 95.4, 96.1, 95.1, 95.6, 94.7, 96.1, 96.1, 96.9, 96.9, 96.7, 95.6, 96.3, 95.5, 95.3, 95.2];
+        const data113 = [97.1, 97.2, 97.4, 96.7, 95.9, 95.7, 97.1, 96.8, 96.3, 96.7, 96.3, 97.0, 96.9, 97.5, 97.5, 97.4, 96.6, 96.9, 96.6, 96.7, 96.6];
+
+        // Calculating Differences for the Bar Chart
+        // We need to map labels to differences, sort them, and take top 5
+        let diffData = labels.map((label, index) => {
+            return {
+                label: label,
+                val112: data112[index],
+                val113: data113[index],
+                diff: (data113[index] - data112[index]).toFixed(1)
+            };
+        });
+
+        // Sort by difference descending
+        diffData.sort((a, b) => b.diff - a.diff);
+        const top5 = diffData.slice(0, 5);
+
+        // Chart 1: Radar Chart Configuration
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: labels, // Showing all categories might be crowded, but shows the full picture
+                datasets: [{
+                    label: '112學年度',
+                    data: data112,
+                    fill: true,
+                    backgroundColor: 'rgba(199, 206, 234, 0.5)', // Macaron Blue
+                    borderColor: 'rgba(160, 196, 255, 1)',
+                    pointBackgroundColor: 'rgba(160, 196, 255, 1)',
+                    borderWidth: 2
+                }, {
+                    label: '113學年度',
+                    data: data113,
+                    fill: true,
+                    backgroundColor: 'rgba(255, 183, 178, 0.4)', // Macaron Pink
+                    borderColor: 'rgba(255, 154, 162, 1)',
+                    pointBackgroundColor: 'rgba(255, 154, 162, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        min: 92, // Zoom in to show differences
+                        max: 98,
+                        ticks: {
+                            display: false // Hide numbers on axis for cleaner look
+                        },
+                        pointLabels: {
+                            font: {
+                                size: 10,
+                                family: "'Noto Sans TC', sans-serif"
+                            },
+                            color: '#666'
+                        },
+                        grid: {
+                            color: '#eee'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Bar Chart Configuration (Top Improvements)
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: top5.map(d => d.label),
+                datasets: [{
+                    label: '112學年度',
+                    data: top5.map(d => d.val112),
+                    backgroundColor: '#C7CEEA', // Blue
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                },
+                {
+                    label: '113學年度',
+                    data: top5.map(d => d.val113),
+                    backgroundColor: '#B5EAD7', // Mint Green (Signifying growth)
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 92,
+                        max: 98,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                family: "'Noto Sans TC', sans-serif",
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            afterBody: function(context) {
+                                const index = context[0].dataIndex;
+                                return `進步幅度: +${top5[index].diff}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
